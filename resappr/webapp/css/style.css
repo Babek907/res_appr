@@ -1,0 +1,32 @@
+/* Enter your custom styles here */
+
+.myDescriptionText {
+  font-style: italic;
+  font-size: 10px;
+}
+
+/* Table-in header checkbox-un spacing-i azaltmaq */
+#idItemTable .sapMListTblHeader .sapMCb {
+    margin-right: 0.2rem !important;  /* default spacing-i azaldır */
+    padding: 0 !important;           /* padding varsa sıfırlayır */
+}
+
+/* Əlavə olaraq header text ilə spacing-i də azalda bilərsən */
+#idItemTable .sapMListTblHeader .sapMLabel {
+    padding-left: 0.2rem !important;
+}
+
+.myTableSpacing .sapMListTblHeader .sapMCb {
+    margin-right: 0.5rem; /* defaultdan azaldır */
+}
+
+/* Select All checkbox spacing-i azaltmaq */
+#idItemTable .sapMListTblHeaderCheckbox .sapMCb {
+    margin-right: 0.2rem !important;
+    padding: 0 !important;
+}
+
+.myMasterWidth .sapMSplitContainerMaster {
+    width: 450px !important;  /* Burada istədiyin eni yaz */
+    min-width: 450px !important;
+}

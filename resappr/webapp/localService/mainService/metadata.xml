@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZRESB_SRV_SRV_01" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ReservationItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Rsnum"/>
+                    <PropertyRef Name="Rspos"/>
+                </Key>
+                <Property Name="Rsnum" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Reservation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rspos" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Item no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Xwaok" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Mvt allowed" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lgort" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Stor. Loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Maktx1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="erfmg" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unicode="false" sap:label="Requirement qty" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="erfme" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Charg" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uname" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Changed by" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ReservationHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RsnumID"/>
+                </Key>
+                <Property Name="RsnumID" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Reservation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rsdat" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Base date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Usnam" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Bwart" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Movement type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Wempf" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Recipient" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Kostl" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Cost Center" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="approver" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="status" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="ReservationItemSet" Relationship="ZRESB_SRV_SRV_01.ReservAssoc" FromRole="FromRole_ReservAssoc" ToRole="ToRole_ReservAssoc"/>
+            </EntityType>
+            <Association Name="ReservAssoc" sap:content-version="1">
+                <End Type="ZRESB_SRV_SRV_01.ReservationHeader" Multiplicity="1" Role="FromRole_ReservAssoc"/>
+                <End Type="ZRESB_SRV_SRV_01.ReservationItem" Multiplicity="*" Role="ToRole_ReservAssoc"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_ReservAssoc">
+                        <PropertyRef Name="RsnumID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_ReservAssoc">
+                        <PropertyRef Name="Rsnum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZRESB_SRV_SRV_01_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ReservationItemSet" EntityType="ZRESB_SRV_SRV_01.ReservationItem" sap:content-version="1"/>
+                <EntitySet Name="ReservationHeaderSet" EntityType="ZRESB_SRV_SRV_01.ReservationHeader" sap:content-version="1"/>
+                <AssociationSet Name="ReservAssocSet" Association="ZRESB_SRV_SRV_01.ReservAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ReservationHeaderSet" Role="FromRole_ReservAssoc"/>
+                    <End EntitySet="ReservationItemSet" Role="ToRole_ReservAssoc"/>
+                </AssociationSet>
+                <FunctionImport Name="ApproveItem" ReturnType="ZRESB_SRV_SRV_01.ReservationItem" EntitySet="ReservationItemSet" m:HttpMethod="POST">
+                    <Parameter Name="Rsnum" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="Rspos" Type="Edm.String" Mode="In"/>
+                    <Parameter Name="NewStatus" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+            </EntityContainer>
+            <atom:link rel="self" href="https://fcsand.sgofc.com:8001/sap/opu/odata/sap/ZRESB_SRV_SRV_01/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://fcsand.sgofc.com:8001/sap/opu/odata/sap/ZRESB_SRV_SRV_01/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
